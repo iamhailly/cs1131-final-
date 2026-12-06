@@ -69,7 +69,7 @@ public class Parser {
          case "write": return parseWrite(t);
          case "if": return parseIf(t);
          case "while": return parseWhile(t);
-         default: throw error("unknown command `" + word + "`");
+         default: throw new SyntaxError(lineNumber, "unknown command `" + word + "`");
       }
    }
 
@@ -165,6 +165,8 @@ public class Parser {
       List<Stmt> body = parseBlock(true);
       return new WhileStmt(condition, body);
    }
+
+
 
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 
