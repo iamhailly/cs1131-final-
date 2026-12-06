@@ -21,8 +21,19 @@ public class Tiny {
          }
       } else if (args.length == 2 && args[0].equals("--ast")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
+	      /* Take in file,
+	       * loop over lines in file
+	       * use Parser.parse(); to parse each line and add it to a tree
+	       * print final tree;
+	       */
       } else if (args.length == 2 && args[0].equals("--pretty")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
+	      /* same as --ast with the following instead of the final print:
+	       * read through the created tree
+	       * use related nodes to build the lines they were made from
+	       * reconstruct the input file
+	       * print the reconstructed version of the input
+	       */
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
