@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Parser: turns Tiny text into a tree. Lab 13 writes the part that parses
@@ -8,6 +9,8 @@ import java.util.List;
 public class Parser {
    private Tokenizer tokens;       // the tokens of the line being parsed
    private int lineNumber = 0;     // for error messages; parse( ) will set it
+   private String[] lines;
+   private int nextLine;
 
    /** Parses one expression, given as text such as "2 + ( 3 * 4 )". */
    public static Expr parseExpression( String text ) {
@@ -22,7 +25,145 @@ public class Parser {
 
    /** Parses a whole Tiny program. Milestone 1 of the Final Project. */
    public static Program parse( String source ) {
-      throw new UnsupportedOperationException( "Parser.parse is not written yet" );
+      //throw new UnsupportedOperationException( "Parser.parse is not written yet" );
+      Parser parser = new Parser();
+      parser.lines = source.split("\\R");
+      List<Stmt> statements = new ArrayList<>();
+      return new Program(parser.parseBlock(false));
+   
+   }
+
+   private List<Stmt> parseBlock(boolean insideBlock) {
+      List<Stmt> body = new ArrayList<>();
+
+      while (nextLine < lines.length) {
+         lineNumber = nextLine + 1;
+         tokens = new Tokenizer(lines[nextLine++]);
+
+         if (!tokens.hasNext() || tokens.peek().startsWith("#")){
+            continue;
+         }
+         if (tokens.peek().equals("end")) {
+            tokens.next();
+            if (tokens.hasNext()){
+               throw new SyntaxError(lineNumber, "unexpected '" + tokens.peek() + "'");
+            }
+            if (!insideBlock){
+               throw new SyntaxError(lineNumber, "'end' without an if or while" );
+            }
+            return body;
+         }
+         body.add(parseStmt(tokens));
+      }
+      if (insideBlock) {
+         throw new SyntaxError(lineNumber, "expected 'end'" );
+      }
+      return body;
+   }
+
+   private Stmt parseStmt(Tokenizer t){
+      String word = t.next();
+      switch (word) {
+         case "let": return parseLet(t);
+         case "read": return parseRead(t);
+         case "write": return parseWrite(t);
+         case "if": return parseIf(t);
+         case "while": return parseWhile(t);
+         default: throw error("unknown command `" + word + "`");
+      }
+   }
+
+   private Stmt parseLet(Tokenizer t) {
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected a variable name after 'let'");
+      }
+
+      String name = t.next();
+      if (!isName(name)) {
+         throw new SyntaxError(lineNumber, "'" + name + "' is not a valid variable name");
+      }
+
+      if (!t.hasNext() || !t.next().equals("=")) {
+         throw new SyntaxError(lineNumber, "expected '=' after the variable name");
+      }
+
+      Expr value = expression();
+
+      if (t.hasNext()) {
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+
+      return new LetStmt(name, value);
+   }
+
+
+   private Stmt parseRead(Tokenizer t) {
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected a variable name after 'read'");
+      }
+
+      String name = t.next();
+      if (!isName(name)) {
+         throw new SyntaxError(lineNumber, "'" + name + "' is not a valid variable name");
+      }
+
+      if (t.hasNext()) {
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+
+      return new ReadStmt(name);
+   }
+
+
+   private Stmt parseWrite(Tokenizer t) {
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected an expression after 'write'");
+      }
+
+      Expr value = expression();
+
+      if (t.hasNext()) {
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+
+      return new WriteStmt(value);
+   }
+
+
+   private Stmt parseIf(Tokenizer t) {
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected an expression after 'if'");
+      }
+
+      Expr condition = expression();
+
+      if (!t.hasNext() || !t.next().equals("then")) { //cant use next could break the code
+         throw new SyntaxError(lineNumber, "expected 'then'");
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+
+      List<Stmt> body = parseBlock(true);
+      return new IfStmt(condition, body);
+   }
+
+   private Stmt parseWhile(Tokenizer t) {
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected an expression after 'while'");
+      }
+
+      Expr condition = expression();
+
+      if (!t.hasNext() || !t.next().equals("do")) { //cant use next could break the code
+         throw new SyntaxError(lineNumber, "expected 'do'");
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+
+      List<Stmt> body = parseBlock(true);
+      return new WhileStmt(condition, body);
    }
 
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
