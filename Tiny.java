@@ -19,8 +19,11 @@ public class Tiny {
          } catch ( SyntaxError e ) {
             System.out.println( e.getMessage( ) );
          }
+      } else if (args.length == 2 && args[0].equals("--ast")) {
+
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
+	 System.out.println( "or: java Tiny --ast <file>" );
       }
    }
 
