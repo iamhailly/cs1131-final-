@@ -28,7 +28,6 @@ public class Parser {
       //throw new UnsupportedOperationException( "Parser.parse is not written yet" );
       Parser parser = new Parser();
       parser.lines = source.split("\\R");
-      List<Stmt> statements = new ArrayList<>();
       return new Program(parser.parseBlock(false));
    
    }
