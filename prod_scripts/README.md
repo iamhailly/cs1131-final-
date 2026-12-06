@@ -2,8 +2,8 @@ This Directory contains simple scripts for the purpose of building and testing t
 
 The environment variables that these scripts are expecting are:
 
-`$JAVAFX_HOME` | should point to the parent folder of JavaFX's lib folder
-`$JUNIT`       | should point to JUnit's jar file
+`$JAVAFX_HOME` *(points to parent of lib)*  
+`$JUNIT` *(points to jar file)*
 more as the scripts get built
 
 both scripts for all relevent OSs have been made but are currently untested
