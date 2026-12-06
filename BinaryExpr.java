@@ -2,7 +2,8 @@ import java.util.Set;
 
 /**
  * BinaryExpr: an operator and its two operands, each one a tree.
- * Lab 13, Step 3. Add the name of every member of your team here.
+ * Lab 13, Step 3.
+ * Koen, Hailly, Zeke, Jason, Micah
  */
 public class BinaryExpr extends Expr {
    private final Expr left;
@@ -18,7 +19,15 @@ public class BinaryExpr extends Expr {
    /** The left operand, the operator, and the right operand, as Tiny text. */
    @Override
    public String show( ) {
-      return left.show( ) + " " + operator + " " + right.show( );
+      String rightText;
+      if (right instanceof BinaryExpr) {
+         rightText = "( " + right.show() + " )";
+      }
+      else {
+         rightText = right.show();
+      }
+
+      return left.show( ) + " " + operator + " " + rightText;
    }
 
    /** The operator's line, then each operand's lines, one level deeper. */
