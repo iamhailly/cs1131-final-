@@ -9,7 +9,8 @@ public class WriteStmt extends Stmt{
 	}
 
 	public String tree(int depth) {
-		return indent(depth) + show() + "\n";
+		return indent(depth) + "write\n"
+     		+ expr.tree(depth + 1);
 	}
 
 	public String def() {

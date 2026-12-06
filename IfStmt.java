@@ -13,7 +13,13 @@ public class IfStmt extends Stmt{
 	}
 
 	public String tree(int depth) {
-		return indent(depth) + show() + "\n";
+		StringBuilder out = new StringBuilder(indent(depth) + "if\n" + expr.tree(depth + 1) + indent(depth) + "then\n");
+		
+		for (Stmt s : body) {
+   			out.append(s.tree(depth + 1));
+		}
+		
+		return out.toString();
 	}
 
 	public String def() {

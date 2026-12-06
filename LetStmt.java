@@ -12,7 +12,8 @@ public class LetStmt extends Stmt{
 	}
 
 	public String tree(int depth) {
-		return indent(depth) + show() + "\n";
+		return indent(depth) + "let " + var + " =\n"
+     		+ expr.tree(depth + 1);
 	}
 
 	public String def() {
