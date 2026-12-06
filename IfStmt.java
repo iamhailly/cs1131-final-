@@ -22,6 +22,17 @@ public class IfStmt extends Stmt{
 		return out.toString();
 	}
 
+	public String prettyPrint(int depth) {
+		StringBuilder out = new StringBuilder(indent(depth) + show() + " then\n");
+		
+		for (Stmt s : body) {
+   			out.append(s.prettyPrint(depth + 1));
+		}
+		
+		out.append(indent(depth) + "end\n");
+		return out.toString();
+	}
+
 	public String def() {
 		return null;
 	}
