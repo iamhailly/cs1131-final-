@@ -21,6 +21,7 @@ public class Tiny {
          }
       } else if (args.length == 2 && args[0].equals("--ast")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
+	      Program prog = new Program( args[1] );
       } else if (args.length == 2 && args[0].equals("--pretty")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
       } else {
