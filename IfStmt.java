@@ -1,15 +1,15 @@
 import java.util.List;
 
 public class IfStmt extends Stmt{
-    private String expr;
+    private Expr expr;
 	private List<Stmt> body;
 
-	public IfStmt(String expr, List<Stmt> body){
+	public IfStmt(Expr expr, List<Stmt> body){
 		this.expr=expr;
 		this.body=body;
 	}
 	public String show(){
-		return "if " + expr;
+		return "if " + expr.show();
 	}
 
 	public String tree(int depth){

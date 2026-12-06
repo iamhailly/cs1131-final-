@@ -1,11 +1,11 @@
 public class WriteStmt extends Stmt{
-	private String expr;
+	private Expr expr;
 
-	public WriteStmt(String expr){
+	public WriteStmt(Expr expr){
 		this.expr=expr;
 	}
 	public String show(){
-		return "write " + expr;
+		return "write " + expr.show();
 	}
 
 	public String tree(int depth){

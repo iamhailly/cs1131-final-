@@ -1,14 +1,14 @@
 public class LetStmt extends Stmt{
 	private String var;
-	private String expr;
+	private Expr expr;
 
-	public LetStmt(String var, String expr){
+	public LetStmt(String var, Expr expr){
 		this.var=var;
 		this.expr=expr;
 	}
 
 	public String show(){
-		return "let " + var + " = " + expr;
+		return "let " + var + " = " + expr.show();
 	}
 
 	public String tree(int depth){
