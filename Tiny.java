@@ -20,7 +20,9 @@ public class Tiny {
             System.out.println( e.getMessage( ) );
          }
       } else if (args.length == 2 && args[0].equals("--ast") {
-	      System.out.println("TODO: implement parsing of " + args[1].toString());
+	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
+      } else if (args.length == 2 && args[0].equals("--pretty")) {
+	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty")
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
