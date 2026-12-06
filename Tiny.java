@@ -7,7 +7,7 @@ import java.util.List;
  * Add the name of every member of your team here.
  */
 public class Tiny {
-   public static void main( String[] args ) {
+   public static void main( String[] args ) { 
       if ( args.length == 2 && args[ 0 ].equals( "--expr" ) ) {
          try {
             Expr tree = Parser.parseExpression( args[ 1 ] );
@@ -19,8 +19,8 @@ public class Tiny {
          } catch ( SyntaxError e ) {
             System.out.println( e.getMessage( ) );
          }
-      } else if (args.length == 2 && args[0].equals("--ast")) {
-
+      } else if (args.length == 2 && args[0].equals("--ast") {
+	      System.out.println("TODO: implement parsing of " + args[1].toString());
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
