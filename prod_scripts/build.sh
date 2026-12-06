@@ -1,4 +1,4 @@
 echo "compiling files"
-javac --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls,javafx.swing -cp .:$JUNIT ../*.java
+javac --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls,javafx.swing -cp .:junit-platform-console-standalone-1.10.2.jar *.java
 echo " compiliation complete, running tests"
-java --module-path "$JAVAJF_HOME/lib" --add-modules javafx.controls,javafx.swing -jar $JUNIT execute --class-path ../. --scan-class-path
+java --module-path "$JAVAFX_HOME/lib" --add-modules javafx.controls,javafx.swing -jar  junit-platform-console-standalone-1.10.2.jar execute --class-path . --scan-class-path
