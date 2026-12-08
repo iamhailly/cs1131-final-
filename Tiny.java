@@ -4,8 +4,9 @@ import java.util.List;
  * Tiny: the driver of the Final Project, as far as Lab 13 takes it.
  * java Tiny --expr "2 + ( 3 * 4 )" parses one expression and prints its
  * tree. The other options are Milestone 1 and Milestone 2 of the project.
- * Add the name of every member of your team here.
+ * Koen, Hailly, Zeke, Jason, Micah
  */
+
 public class Tiny {
    public static void main( String[] args ) { 
       if ( args.length == 2 && args[ 0 ].equals( "--expr" ) ) {

@@ -1,3 +1,7 @@
+/*
+ * Koen, Hailly, Zeke, Jason, Micah
+*/
+
 public class WriteStmt extends Stmt{
 	private Expr expr;
 

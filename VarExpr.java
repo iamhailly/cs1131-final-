@@ -2,7 +2,8 @@ import java.util.Set;
 
 /**
  * VarExpr: a leaf of the tree that holds one variable name, such as shade.
- * Lab 13, Step 3. Add the name of every member of your team here.
+ * Lab 13, Step 3. 
+ * Koen, Hailly, Zeke, Jason, Micah
  */
 public class VarExpr extends Expr {
    private final String name;      // the variable's name: "shade"
