@@ -75,6 +75,7 @@ public class Parser {
          case "circle": return parseCircle(t);
          case "rectangle": return parseRect(t);
          case "polygon": return parsePoly(t);
+         case "text" : return parseText(t);
          default: throw new SyntaxError(lineNumber, "unknown command `" + word + "`");
       }
    }
@@ -180,12 +181,12 @@ public class Parser {
       }
 
       List<Expr> args = new ArrayList<>();
-      args.add(expression());
+      args.add(operand());
 
       if (!t.hasNext()) {
          throw new SyntaxError(lineNumber, "expected a second expression after 'size'");
       }
-      args.add(expression());
+      args.add(operand());
 
       if (t.hasNext()){
          throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
@@ -200,7 +201,7 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected a 4 expressions after 'fill'");
       }
-      args.add(expression());
+      args.add(operand());
       }
       return new DrawStmt("fill", args);
    }
@@ -212,7 +213,7 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'stroke'");
       }
-      args.add(expression());
+      args.add(operand());
       }
       return new DrawStmt("stroke", args);
    }
@@ -223,7 +224,7 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'line'");
       }
-      args.add(expression());
+      args.add(operand());
       }
       return new DrawStmt("line", args);
    }
@@ -235,7 +236,7 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected 3 expressions after 'circle'");
       }
-      args.add(expression());
+      args.add(operand());
       }
       return new DrawStmt("circle", args);
    }
@@ -246,7 +247,7 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'rectangle'");
       }
-      args.add(expression());
+      args.add(operand());
       }
       return new DrawStmt("rectangle", args);
    }
@@ -254,12 +255,33 @@ public class Parser {
   private Stmt parsePoly(Tokenizer t){
    List <Expr> args = new ArrayList<>();
    while(t.hasNext()){
-      args.add(expression());
+      args.add(operand());
    }
    if (args.size() < 6 || args.size() % 2 == 1){
-      throw new SyntaxError(lineNumber, "exprected an even amount of expressions after 'polygon");
+      throw new SyntaxError(lineNumber, "expected an even amount of expressions after 'polygon");
    }
    return new DrawStmt("polygon", args);
+  }
+
+
+  private Stmt parseText(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      if (!t.hasNext()){
+         throw new SyntaxError(lineNumber, "expected an expression after 'text");
+      }
+      args.add(operand());
+      if (!t.hasNext()){
+         throw new SyntaxError(lineNumber, "expected a second expression after 'text");
+      }
+      args.add(operand());
+      if (!t.hasNext()){
+         throw new SyntaxError(lineNumber, "expected a statement after 'text");
+      }
+      String words=t.next();
+      while (t.hasNext()){
+         words+= " " + t.next();
+      }
+      return new TextStmt(words, args);
   }
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 
