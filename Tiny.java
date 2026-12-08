@@ -26,6 +26,8 @@ public class Tiny {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
 	      try {
 		      FileReader prog = new FileReader(args[1]);
+		      Expr tree = Parser.parseExpression(args[1]);
+		      System.out.println("tree: "); //TODO: add variable
 	      } catch ( FileNotFoundException e) {
 		System.out.println("Unable to find " + args[1] + ". please supply a different file");
 	      }
