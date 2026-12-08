@@ -26,7 +26,6 @@ public class Tiny {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
 	      try {
 		      FileReader prog = new FileReader(args[1]);
-		      Expr tree = Parser.parseExpression(args[1]);
 		      System.out.println("tree: "); //TODO: add variable
 	      } catch ( FileNotFoundException e) {
 		System.out.println("Unable to find " + args[1] + ". please supply a different file");
@@ -38,6 +37,12 @@ public class Tiny {
 	       */
       } else if (args.length == 2 && args[0].equals("--pretty")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
+	      try {
+		      FileReader prog = new FileReader(args[1]);
+		      System.out.println("test out");//TODO: Make work
+	      } catch ( FileNotFoundException e) {
+		System.out.println("Unable to find " + args[1] + ". please supply a different file");
+	      }
 	      /* same as --ast with the following instead of the final print:
 	       * read through the created tree
 	       * use related nodes to build the lines they were made from
