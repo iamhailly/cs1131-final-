@@ -1,4 +1,6 @@
 import java.util.List;
+import java.util.Scanner;
+import java.io.*;
 
 /**
  * Tiny: the driver of the Final Project, as far as Lab 13 takes it.
@@ -22,6 +24,11 @@ public class Tiny {
          }
       } else if (args.length == 2 && args[0].equals("--ast")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
+	      try {
+		      FileReader prog = new FileReader(args[1]);
+	      } catch ( FileNotFoundException e) {
+		System.out.println("Unable to find " + args[1] + ". please supply a different file");
+	      }
 	      /* Take in file,
 	       * loop over lines in file
 	       * use Parser.parse(); to parse each line and add it to a tree
