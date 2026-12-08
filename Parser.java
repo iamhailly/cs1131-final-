@@ -10,7 +10,7 @@ public class Parser {
    private Tokenizer tokens;       // the tokens of the line being parsed
    private int lineNumber = 0;     // for error messages; parse( ) will set it
    private String[] lines;
-   private int nextLine;
+   private int nextLine = 0;
 
    /** Parses one expression, given as text such as "2 + ( 3 * 4 )". */
    public static Expr parseExpression( String text ) {

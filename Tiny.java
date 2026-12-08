@@ -1,6 +1,7 @@
 import java.util.List;
 import java.util.Scanner;
-import java.io.*;
+//import java.io.FileNotFoundException;
+import java.io.File;
 
 /**
  * Tiny: the driver of the Final Project, as far as Lab 13 takes it.
@@ -25,9 +26,16 @@ public class Tiny {
       } else if (args.length == 2 && args[0].equals("--ast")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
 	      try {
-		      FileReader prog = new FileReader(args[1]);
-		      System.out.println("tree: "); //TODO: add variable
-	      } catch ( FileNotFoundException e) {
+		      File file = new File(args[1]);
+		      Scanner scan = new Scanner(file);
+		      String all = "";
+		      while(scan.hasNextLine()) {
+			      all += scan.nextLine() + " \\R ";
+		      }
+		      System.out.println(all);
+		      Program tree = Parser.parse(all);
+		      System.out.println(tree.tree());
+	      } catch ( Exception e) {
 		System.out.println("Unable to find " + args[1] + ". please supply a different file");
 	      }
 	      /* Take in file,
@@ -37,12 +45,13 @@ public class Tiny {
 	       */
       } else if (args.length == 2 && args[0].equals("--pretty")) {
 	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
-	      try {
-		      FileReader prog = new FileReader(args[1]);
-		      System.out.println("test out");//TODO: Make work
+	       /*try {
+		       File file = new File(args[1]);
+		      Program tree = Parser.parse("");
+		      System.out.println(tree.tree());
 	      } catch ( FileNotFoundException e) {
 		System.out.println("Unable to find " + args[1] + ". please supply a different file");
-	      }
+	      }*/
 	      /* same as --ast with the following instead of the final print:
 	       * read through the created tree
 	       * use related nodes to build the lines they were made from
