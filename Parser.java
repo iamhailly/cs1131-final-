@@ -68,6 +68,14 @@ public class Parser {
          case "write": return parseWrite(t);
          case "if": return parseIf(t);
          case "while": return parseWhile(t);
+         case "size": return parseSize(t);
+         case "fill": return parseFill(t);
+         case "stroke": return parseStroke(t);
+         case "line": return parseLine(t);
+         case "circle": return parseCircle(t);
+         case "rectangle": return parseRect(t);
+         case "polygon": return parsePoly(t);
+         case "ngon": return parseNgon(t); 
          default: throw new SyntaxError(lineNumber, "unknown command `" + word + "`");
       }
    }
@@ -147,6 +155,7 @@ public class Parser {
       return new IfStmt(condition, body);
    }
 
+
    private Stmt parseWhile(Tokenizer t) {
       if (!t.hasNext()) {
          throw new SyntaxError(lineNumber, "expected an expression after 'while'");
@@ -154,7 +163,7 @@ public class Parser {
 
       Expr condition = expression();
 
-      if (!t.hasNext() || !t.next().equals("do")) { //cant use next could break the code
+      if (!t.hasNext() || !t.next().equals("do")) { 
          throw new SyntaxError(lineNumber, "expected 'do'");
       }
       if (t.hasNext()){
@@ -166,7 +175,38 @@ public class Parser {
    }
 
 
+   private Stmt parseSize(Tokenizer t) {
+      if(!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected an expression after 'size'");
+      }
 
+      List<Expr> args = new ArrayList<>();
+      args.add(expression());
+
+      if (!t.hasNext()) {
+         throw new SyntaxError(lineNumber, "expected a second expression after 'size'");
+      }
+      args.add(expression());
+
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
+      return new DrawStmt("size", args);
+   }
+
+
+   private Stmt parseFill(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      for (int i=0; i<4; i++){
+         if(!t.hasNext()) {
+            throw new SyntaxError(lineNumber, "expected an expression after 'fill'");
+      }
+      args.add(expression());
+      }
+      return new DrawStmt("fill", args);
+   }
+
+    
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 
    private Expr operand( ) {
