@@ -27,7 +27,7 @@ public class Parser {
    public static Program parse( String source ) {
       //throw new UnsupportedOperationException( "Parser.parse is not written yet" );
       Parser parser = new Parser();
-      parser.lines = source.split("\\R");
+      parser.lines = source.split("\\n");
       return new Program(parser.parseBlock(false));
    
    }

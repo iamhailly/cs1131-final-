@@ -24,13 +24,18 @@ public class Tiny {
             System.out.println( e.getMessage( ) );
          }
       } else if (args.length == 2 && args[0].equals("--ast")) {
-	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
+		  /* Take in file,
+		   * loop over lines in file
+		   * use Parser.parse(); to parse each line and add it to a tree
+		   * print final tree;
+		   */
+		  System.out.println("TODO: implement parsing of " + args[1].toString() + " for --ast");
 	      try {
 		      File file = new File(args[1]);
 		      Scanner scan = new Scanner(file);
 		      String all = "";
 		      while(scan.hasNextLine()) {
-			      all += scan.nextLine() + " \\R ";
+			      all += scan.nextLine() + " \n ";
 		      }
 		      System.out.println(all);
 		      Program tree = Parser.parse(all);
@@ -38,26 +43,27 @@ public class Tiny {
 	      } catch ( Exception e) {
 		System.out.println("Unable to find " + args[1] + ". please supply a different file");
 	      }
-	      /* Take in file,
-	       * loop over lines in file
-	       * use Parser.parse(); to parse each line and add it to a tree
-	       * print final tree;
-	       */
       } else if (args.length == 2 && args[0].equals("--pretty")) {
-	      System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
-	       /*try {
-		       File file = new File(args[1]);
-		      Program tree = Parser.parse("");
-		      System.out.println(tree.tree());
-	      } catch ( FileNotFoundException e) {
-		System.out.println("Unable to find " + args[1] + ". please supply a different file");
-	      }*/
+	      //System.out.println("TODO: implement parsing of " + args[1].toString() + " for --pretty");
 	      /* same as --ast with the following instead of the final print:
 	       * read through the created tree
 	       * use related nodes to build the lines they were made from
 	       * reconstruct the input file
 	       * print the reconstructed version of the input
 	       */
+		  try {
+			  File file = new File(args[1]);
+			  Scanner scan = new Scanner(file);
+			  String all = "";
+			  while(scan.hasNextLine()) {
+				  all += scan.nextLine() + " \n ";
+			  }
+			  System.out.println(all);
+			  Program tree = Parser.parse(all);
+			  System.out.println(tree.prettyPrint());
+		  } catch ( Exception e) {
+			  System.out.println("Unable to find " + args[1] + ". please supply a different file");
+		  }
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
