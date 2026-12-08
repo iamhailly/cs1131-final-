@@ -75,7 +75,6 @@ public class Parser {
          case "circle": return parseCircle(t);
          case "rectangle": return parseRect(t);
          case "polygon": return parsePoly(t);
-         case "ngon": return parseNgon(t); 
          default: throw new SyntaxError(lineNumber, "unknown command `" + word + "`");
       }
    }
@@ -199,14 +198,69 @@ public class Parser {
       List <Expr> args = new ArrayList<>();
       for (int i=0; i<4; i++){
          if(!t.hasNext()) {
-            throw new SyntaxError(lineNumber, "expected an expression after 'fill'");
+            throw new SyntaxError(lineNumber, "expected a 4 expressions after 'fill'");
       }
       args.add(expression());
       }
       return new DrawStmt("fill", args);
    }
 
-    
+
+    private Stmt parseStroke(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      for (int i=0; i<4; i++){
+         if(!t.hasNext()) {
+            throw new SyntaxError(lineNumber, "expected 4 expressions after 'stroke'");
+      }
+      args.add(expression());
+      }
+      return new DrawStmt("stroke", args);
+   }
+
+ private Stmt parseLine(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      for (int i=0; i<4; i++){
+         if(!t.hasNext()) {
+            throw new SyntaxError(lineNumber, "expected 4 expressions after 'line'");
+      }
+      args.add(expression());
+      }
+      return new DrawStmt("line", args);
+   }
+
+
+   private Stmt parseCircle(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      for (int i=0; i<3; i++){
+         if(!t.hasNext()) {
+            throw new SyntaxError(lineNumber, "expected 3 expressions after 'circle'");
+      }
+      args.add(expression());
+      }
+      return new DrawStmt("circle", args);
+   }
+
+ private Stmt parseRect(Tokenizer t){
+      List <Expr> args = new ArrayList<>();
+      for (int i=0; i<4; i++){
+         if(!t.hasNext()) {
+            throw new SyntaxError(lineNumber, "expected 4 expressions after 'rectangle'");
+      }
+      args.add(expression());
+      }
+      return new DrawStmt("rectangle", args);
+   }
+
+  private Stmt parsePoly(Tokenizer t){
+   List <Expr> args = new ArrayList<>();
+   while(t.hasNext()){
+      args.add(expression());
+   }
+   if (args.size() < 6 || args.size() % 2 == 1){
+      throw new SyntaxError(lineNumber, "exprected an even amount of expressions after 'polygon");
+   }
+   return new DrawStmt("polygon", args);
+  }
    // ---- Steps 4 and 6: operand ::= NUMBER | IDENT | "(" expression ")" ---
 
    private Expr operand( ) {
