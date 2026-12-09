@@ -25,7 +25,6 @@ public class Tiny {
          }
       } else if (args.length == 2 && args[0].equals("--ast")) {
 		  /* Take in file,
-		   * loop over lines in file
 		   * use Parser.parse(); to parse each line and add it to a tree
 		   * print final tree;
 		   */
@@ -36,19 +35,13 @@ public class Tiny {
 		      while(scan.hasNextLine()) {
 			      all += scan.nextLine() + "\n ";
 		      }
-		      System.out.println(all);
 		      Program tree = Parser.parse(all);
 		      System.out.println(tree.tree());
 	      } catch ( Exception e) {
-		System.out.println("Unable to find " + args[1] + ". please supply a different file");
+		System.out.println("Unable to find and/or process" + args[1] + ". please supply a different file");
 	      }
       } else if (args.length == 2 && args[0].equals("--pretty")) {
-	      /* same as --ast with the following instead of the final print:
-	       * read through the created tree
-	       * use related nodes to build the lines they were made from
-	       * reconstruct the input file
-	       * print the reconstructed version of the input
-	       */
+	      /* same as --ast, just with a different final print method:*/
 		  try {
 			  File file = new File(args[1]);
 			  Scanner scan = new Scanner(file);
@@ -58,9 +51,8 @@ public class Tiny {
 			  }
 			  System.out.println(all);
 			  Program tree = Parser.parse(all);
-			  System.out.println(tree.prettyPrint());
 		  } catch ( Exception e) {
-			  System.out.println("Unable to find " + args[1] + ". please supply a different file");
+			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
 		  }
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
