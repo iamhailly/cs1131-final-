@@ -29,8 +29,8 @@ public class Line extends Shape {
 
 	@Override 
 	public void draw(GraphicsContext gc) {
-		gc.setStroke(stroke.toColor());
-		gc.strokeLine(x, y, x2, y2);
+		machine.bitmap().gc.setStroke(stroke.toColor());
+		machine.bitmap().gc.strokeLine(x, y, x2, y2);
 	}
 
 	@Override

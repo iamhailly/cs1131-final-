@@ -16,14 +16,14 @@ public double area() {
 	
 	@Override
 	public void draw(GraphicsContext gc) {
-		gc.setFill(fill.toColor());
-		gc.setStroke(stroke.toColor());
+		machine.bitmap().gc.setFill(fill.toColor());
+		machine.bitmap().gc.setStroke(stroke.toColor());
 
 		double topLeftX = x - radius;
 		double topLeftY = y - radius;
 		double diameter = radius * 2;
-		gc.fillOval(topLeftX, topLeftY, diameter, diameter);
-		gc.strokeOval(topLeftX, topLeftY, diameter, diameter);
+		machine.bitmap().gc.fillOval(topLeftX, topLeftY, diameter, diameter);
+		machine.bitmap().gc.strokeOval(topLeftX, topLeftY, diameter, diameter);
 
 	}
 
