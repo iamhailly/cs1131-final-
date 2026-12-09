@@ -2,7 +2,9 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class TextStmt extends Stmt {
     private final String words;
@@ -45,5 +47,13 @@ public class TextStmt extends Stmt {
    public String def() {
     return null;
    }
+
+    public Set<String> use(){
+        Set<String> out = new LinkedHashSet<>();
+        for (Expr oper : operands){
+            oper.collectVars(out);
+        }
+        return out;
+    }
 }
    

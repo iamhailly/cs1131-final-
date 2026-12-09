@@ -2,6 +2,9 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 public class LetStmt extends Stmt{
 	private String var;
 	private Expr expr;
@@ -22,5 +25,11 @@ public class LetStmt extends Stmt{
 
 	public String def() {
 		return var;
+	}
+
+	public Set<String> use(){
+		Set<String> out = new LinkedHashSet<>();
+		expr.collectVars(out);
+		return out;
 	}
 }

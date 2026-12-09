@@ -2,7 +2,9 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class IfStmt extends Stmt{
     private Expr expr;
@@ -47,5 +49,11 @@ public class IfStmt extends Stmt{
 		for (Stmt s : body) {
 			s.number(order, this);
 		}
+	}
+
+	public Set<String> use(){
+		Set<String> out = new LinkedHashSet<>();
+		expr.collectVars(out);
+		return out;
 	}
 }
