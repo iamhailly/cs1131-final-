@@ -1,6 +1,6 @@
 import java.util.List;
 import java.util.Scanner;
-//import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.io.File;
 
 /**
@@ -54,10 +54,20 @@ public class Tiny {
 		  } catch ( Exception e) {
 			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
 		  }
+      } else if (args.length >= 2 && args[0].equals("--run")) {
+	      try {
+		      ArrayList<File> files = new ArrayList<File>();
+		      for ( int i = 1; i < args.length; i++) {
+			files.add(new File(args[i]));
+		      }
+	      } catch ( Exception e) {
+		      System.out.println(e.getMessage());
+	      }
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
 	 System.out.println( "or: java Tiny --pretty <file>");
+	 System.out.println( "or: java Tiny --run <file(s)>");
       }
    }
 
