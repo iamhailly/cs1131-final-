@@ -193,7 +193,7 @@ public class Parser {
       }
       return new DrawStmt("size", args);
    }
-
+   
 
    private Stmt parseFill(Tokenizer t){
       List <Expr> args = new ArrayList<>();
@@ -202,6 +202,9 @@ public class Parser {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'fill'");
       }
       args.add(operand());
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
       }
       return new DrawStmt("fill", args);
    }
@@ -215,6 +218,9 @@ public class Parser {
       }
       args.add(operand());
       }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
       return new DrawStmt("stroke", args);
    }
 
@@ -225,6 +231,9 @@ public class Parser {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'line'");
       }
       args.add(operand());
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
       }
       return new DrawStmt("line", args);
    }
@@ -238,6 +247,9 @@ public class Parser {
       }
       args.add(operand());
       }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
+      }
       return new DrawStmt("circle", args);
    }
 
@@ -248,6 +260,9 @@ public class Parser {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'rectangle'");
       }
       args.add(operand());
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
       }
       return new DrawStmt("rectangle", args);
    }
