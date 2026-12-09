@@ -40,4 +40,12 @@ public class IfStmt extends Stmt{
 	public String def() {
 		return null;
 	}
+
+	public void number(List<Stmt> order, Stmt enclosing) {
+		super.number(order, enclosing);
+		
+		for (Stmt s : body) {
+			s.number(order, this);
+		}
+	}
 }
