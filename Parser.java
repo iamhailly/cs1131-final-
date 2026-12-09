@@ -201,9 +201,6 @@ public class Parser {
          if(!t.hasNext()) {
             throw new SyntaxError(lineNumber, "expected 4 expressions after 'fill'");
       }
-      if (t.hasNext()){
-         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
-      }
       args.add(operand());
       }
       return new DrawStmt("fill", args);
