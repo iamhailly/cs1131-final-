@@ -199,7 +199,10 @@ public class Parser {
       List <Expr> args = new ArrayList<>();
       for (int i=0; i<4; i++){
          if(!t.hasNext()) {
-            throw new SyntaxError(lineNumber, "expected a 4 expressions after 'fill'");
+            throw new SyntaxError(lineNumber, "expected 4 expressions after 'fill'");
+      }
+      if (t.hasNext()){
+         throw new SyntaxError(lineNumber, "unexpected '" + t.peek() + "'");
       }
       args.add(operand());
       }
