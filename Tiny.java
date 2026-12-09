@@ -49,8 +49,8 @@ public class Tiny {
 			  while(scan.hasNextLine()) {
 				  all += scan.nextLine() + "\n ";
 			  }
-			  System.out.println(all);
 			  Program tree = Parser.parse(all);
+			  System.out.println(tree.prettyPrint());
 		  } catch ( Exception e) {
 			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
 		  }
