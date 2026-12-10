@@ -75,6 +75,19 @@ public class Tiny {
 	      } catch ( Exception e) {
 		      System.out.println(e.getMessage());
 	      }
+	  } else if (args.length == 2 && args[0].equals("--defuse")) {
+	      try {
+		      File file = new File(args[1]);
+		      Scanner scan = new Scanner(file);
+		      String all = "";
+		      while(scan.hasNextLine()) {
+			      all += scan.nextLine() + "\n ";
+		      }
+			  Program tree = Parser.parse(all);
+			  System.out.println(defUseTable(tree.statements()));
+			} catch ( Exception e) {
+			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
+		  }  
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 	 System.out.println( "or: java Tiny --ast <file>" );
