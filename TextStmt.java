@@ -63,8 +63,8 @@ public class TextStmt extends Stmt {
         Rgba stroke = new Rgba (strokeL[0], strokeL[1], strokeL[2], strokeL[3]/100.0);
         List<Integer> argsInt = new ArrayList<>();
         for (Expr arg : operands){
-            argsInt.add(Integer.parseInt(arg.show()));
-        };
+            argsInt.add(arg.value(machine));
+        }
         new Text(argsInt.get(0),argsInt.get(1),words,fill,stroke).draw(machine.bitmap().gc());
     }
 }
