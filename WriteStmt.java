@@ -2,6 +2,9 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 public class WriteStmt extends Stmt{
 	private Expr expr;
 
@@ -19,5 +22,11 @@ public class WriteStmt extends Stmt{
 
 	public String def() {
 		return null;
+	}
+
+	public Set<String> use(){
+		Set<String> out = new LinkedHashSet<>();
+		expr.collectVars(out);
+		return out;
 	}
 }

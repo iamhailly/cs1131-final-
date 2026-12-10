@@ -2,6 +2,8 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.List;
 
 public class WhileStmt extends Stmt{
@@ -47,5 +49,11 @@ public class WhileStmt extends Stmt{
 		for (Stmt s : body) {
 			s.number(order, this);
 		}
+	}
+
+	public Set<String> use(){
+		Set<String> out = new LinkedHashSet<>();
+		expr.collectVars(out);
+		return out;
 	}
 }
