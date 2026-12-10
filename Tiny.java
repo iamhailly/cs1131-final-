@@ -60,6 +60,8 @@ public class Tiny {
 		      for ( int i = 1; i < args.length; i++) {
 			files.add(new File(args[i]));
 		      }
+		      Machine machine = new Machine( new Scanner(System.in), new Bitmap());
+		      System.out.println(machine.output());
 	      } catch ( Exception e) {
 		      System.out.println(e.getMessage());
 	      }
