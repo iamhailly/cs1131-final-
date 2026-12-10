@@ -1,4 +1,7 @@
 //HAILLY RUSSELL 1131 L02 -- RGBA MIDTERM 
+/*
+ * Koen, Hailly, Zeke, Jason, Micah
+*/
 import javafx.scene.paint.Color;
 
 public class Rgba {

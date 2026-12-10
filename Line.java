@@ -1,4 +1,7 @@
 //HAILLY RUSSELL L02 1131 - MIDTERM PROJECT
+/*
+ * Koen, Hailly, Zeke, Jason, Micah
+*/
 import javafx.scene.canvas.GraphicsContext;
 
 public class Line extends Shape {
@@ -29,8 +32,8 @@ public class Line extends Shape {
 
 	@Override 
 	public void draw(GraphicsContext gc) {
-		machine.bitmap().gc.setStroke(stroke.toColor());
-		machine.bitmap().gc.strokeLine(x, y, x2, y2);
+		gc.setStroke(stroke.toColor());
+		gc.strokeLine(x, y, x2, y2);
 	}
 
 	@Override

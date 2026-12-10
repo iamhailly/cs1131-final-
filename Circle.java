@@ -1,4 +1,7 @@
 //HAILLY RUSSELL L02 1131 - MIDTERM PROGRAM CIRCLE
+/*
+ * Koen, Hailly, Zeke, Jason, Micah
+*/
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
@@ -10,20 +13,21 @@ public class Circle extends Shape {
 		this.radius = radius;
 	}
 
-public double area() {
-	return Math.PI * Math.pow(radius, 2);
+	@Override
+	public double area() {
+		return Math.PI * Math.pow(radius, 2);
 	}
 	
 	@Override
 	public void draw(GraphicsContext gc) {
-		machine.bitmap().gc.setFill(fill.toColor());
-		machine.bitmap().gc.setStroke(stroke.toColor());
+		gc.setFill(fill.toColor());
+		gc.setStroke(stroke.toColor());
 
 		double topLeftX = x - radius;
 		double topLeftY = y - radius;
 		double diameter = radius * 2;
-		machine.bitmap().gc.fillOval(topLeftX, topLeftY, diameter, diameter);
-		machine.bitmap().gc.strokeOval(topLeftX, topLeftY, diameter, diameter);
+		gc.fillOval(topLeftX, topLeftY, diameter, diameter);
+		gc.strokeOval(topLeftX, topLeftY, diameter, diameter);
 
 	}
 

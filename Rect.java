@@ -1,4 +1,7 @@
 //HAILLY RUSSELL -- CS1131 L02 MIDTERM PROJECT
+/*
+ * Koen, Hailly, Zeke, Jason, Micah
+*/
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
