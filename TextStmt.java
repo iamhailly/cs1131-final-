@@ -2,6 +2,7 @@
  * Koen, Hailly, Zeke, Jason, Micah
 */
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -54,6 +55,17 @@ public class TextStmt extends Stmt {
             oper.collectVars(out);
         }
         return out;
+    }
+    public void run(Machine machine){
+        int[] fillL = machine.getFill();
+        Rgba fill = new Rgba (fillL[0], fillL[1], fillL[2], fillL[3]/100.0);
+        int[] strokeL = machine.getStroke();
+        Rgba stroke = new Rgba (strokeL[0], strokeL[1], strokeL[2], strokeL[3]/100.0);
+        List<Integer> argsInt = new ArrayList<>();
+        for (Expr arg : operands){
+            argsInt.add(Integer.parseInt(arg.show()));
+        };
+        new Text(argsInt.get(0),argsInt.get(1),words,fill,stroke).draw(machine.bitmap().gc());
     }
 }
    

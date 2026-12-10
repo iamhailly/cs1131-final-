@@ -56,4 +56,12 @@ public class IfStmt extends Stmt{
 		expr.collectVars(out);
 		return out;
 	}
+
+	public void run(Machine machine){
+		if (expr.value(machine) > 0){
+			for (Stmt stmt : body){
+				stmt.run(machine);
+			}
+		}
+	}
 }

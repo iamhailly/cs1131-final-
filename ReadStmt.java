@@ -18,4 +18,8 @@ public class ReadStmt extends Stmt{
 	public String def(){
 		return var;
 	}
+
+	public void run(Machine machine){
+		machine.set(var,machine.read());
+	}
 }

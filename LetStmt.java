@@ -32,4 +32,8 @@ public class LetStmt extends Stmt{
 		expr.collectVars(out);
 		return out;
 	}
+
+	public void run(Machine machine){
+		machine.set(var,expr.value(machine));
+	}
 }

@@ -29,4 +29,8 @@ public class WriteStmt extends Stmt{
 		expr.collectVars(out);
 		return out;
 	}
+
+	public void run(Machine machine){
+		machine.write(expr.value(machine));
+	}
 }

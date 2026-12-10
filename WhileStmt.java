@@ -56,4 +56,12 @@ public class WhileStmt extends Stmt{
 		expr.collectVars(out);
 		return out;
 	}
+
+	public void run(Machine machine){
+		while (expr.value(machine) > 0){
+			for (Stmt stmt : body){
+				stmt.run(machine);
+			}
+		}
+	}
 }

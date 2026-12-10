@@ -66,8 +66,9 @@ public class DrawStmt extends Stmt {
         List<Integer> argsInt = new ArrayList<>();
         for (Expr arg : args){
             argsInt.add(Integer.parseInt(arg.show()));
-        };
+        }
         switch(word){
+            case "size": machine.bitmap().open(argsInt.get(0), argsInt.get(1)); break;
             case "fill": machine.setFill(argsInt.get(0), argsInt.get(1), argsInt.get(2), argsInt.get(3)); break;
             case "stroke": machine.setStroke(argsInt.get(0), argsInt.get(1), argsInt.get(2), argsInt.get(3)); break;
             case "line": new Line(argsInt.get(0), argsInt.get(1), argsInt.get(2), argsInt.get(3), fill, stroke).draw(machine.bitmap().gc()); break;
