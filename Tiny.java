@@ -68,6 +68,7 @@ public class Tiny {
 			      all += scan.nextLine() + "\n ";
 		      	}
 		      	Program tree = Parser.parse(all);
+			//TODO: before next i++ runs, make machine do something with tree
 		      }
 		      System.out.println(machine.output());
 	      } catch ( Exception e) {
