@@ -54,22 +54,22 @@ public class Tiny {
 		  } catch ( Exception e) {
 			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
 		  }
-      } else if (args.length >= 2 && args[0].equals("--run")) {
+      } else if (args.length == 3 && args[0].equals("--run")) {
 	      try {
-		      File file = new File(args[1]);
-		      Machine machine = new Machine( new Scanner(System.in), new Bitmap());
-			  Scanner scan = new Scanner(file);
-			  String all = "";
-			  while(scan.hasNextLine()) {
-				  all += scan.nextLine() + "\n ";
-			  }
-			  Program tree = Parser.parse(all);
-			  tree.run(machine);
-		      System.out.println(machine.output());
-			  machine.bitmap().show("Tiny");
-			  if(args.length>2){
-				  machine.bitmap().save(args[2]);
-			  }
+		File file = new File(args[1]);
+		Machine machine = new Machine( new Scanner(System.in), new Bitmap());
+		Scanner scan = new Scanner(file);
+		String all = "";
+		while(scan.hasNextLine()) {
+			all += scan.nextLine() + "\n ";
+		}
+		Program tree = Parser.parse(all);
+		tree.run(machine);
+		System.out.println(machine.output());
+		machine.bitmap().show("Tiny");
+		if(args.length>2){
+			machine.bitmap().save(args[2]);
+		}
 	      } catch ( Exception e) {
 		      System.out.println(e.getMessage());
 	      }
@@ -90,7 +90,7 @@ public class Tiny {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
 		 System.out.println( "or: java Tiny --ast <file>" );
 		 System.out.println( "or: java Tiny --pretty <file>");
-		 System.out.println( "or: java Tiny --run <file(s)>");
+		 System.out.println( "or: java Tiny --run <input file> <output file>");
 		 System.out.println( "or: java Tiny --defuse <file>");
       }
    }
