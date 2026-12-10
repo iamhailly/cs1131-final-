@@ -11,7 +11,7 @@ import java.io.File;
  */
 
 public class Tiny {
-   public static void main( String[] args ) { 
+   public static void main( String[] args ) {
       if ( args.length == 2 && args[ 0 ].equals( "--expr" ) ) {
          try {
             Expr tree = Parser.parseExpression( args[ 1 ] );
@@ -56,22 +56,20 @@ public class Tiny {
 		  }
       } else if (args.length >= 2 && args[0].equals("--run")) {
 	      try {
-		      ArrayList<File> files = new ArrayList<File>();
-		      for ( int i = 1; i < args.length; i++) {
-			files.add(new File(args[i]));
-		      }
+		      File file = new File(args[1]);
 		      Machine machine = new Machine( new Scanner(System.in), new Bitmap());
-		      for ( File fi : files ) {
-			Scanner scan = new Scanner(fi);
-			String all = "";
-			while(scan.hasNextLine()) {
-			      all += scan.nextLine() + "\n ";
-		      	}
-		      	Program tree = Parser.parse(all);
-				tree.run(machine);
-			//TODO: before next i++ runs, make machine do something with tree
-		      }
+			  Scanner scan = new Scanner(file);
+			  String all = "";
+			  while(scan.hasNextLine()) {
+				  all += scan.nextLine() + "\n ";
+			  }
+			  Program tree = Parser.parse(all);
+			  tree.run(machine);
 		      System.out.println(machine.output());
+			  machine.bitmap().show("Tiny");
+			  if(args.length>2){
+				  machine.bitmap().save(args[2]);
+			  }
 	      } catch ( Exception e) {
 		      System.out.println(e.getMessage());
 	      }
@@ -87,12 +85,13 @@ public class Tiny {
 			  System.out.println(defUseTable(tree.statements()));
 			} catch ( Exception e) {
 			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
-		  }  
+		  }
       } else {
          System.out.println( "usage: java Tiny --expr \"2 + ( 3 * 4 )\"" );
-	 System.out.println( "or: java Tiny --ast <file>" );
-	 System.out.println( "or: java Tiny --pretty <file>");
-	 System.out.println( "or: java Tiny --run <file(s)>");
+		 System.out.println( "or: java Tiny --ast <file>" );
+		 System.out.println( "or: java Tiny --pretty <file>");
+		 System.out.println( "or: java Tiny --run <file(s)>");
+		 System.out.println( "or: java Tiny --defuse <file>");
       }
    }
 
