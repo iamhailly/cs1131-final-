@@ -61,6 +61,14 @@ public class Tiny {
 			files.add(new File(args[i]));
 		      }
 		      Machine machine = new Machine( new Scanner(System.in), new Bitmap());
+		      for ( File fi : Files ) {
+			Scanner scan = new Scanner(file);
+			String all = "";
+			while(scan.hasNextLine()) {
+			      all += scan.nextLine() + "\n ";
+		      	}
+		      	Program tree = Parser.parse(all);
+		      }
 		      System.out.println(machine.output());
 	      } catch ( Exception e) {
 		      System.out.println(e.getMessage());
