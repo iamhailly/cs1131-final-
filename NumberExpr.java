@@ -7,9 +7,11 @@ import java.util.Set;
  */
 public class NumberExpr extends Expr {
    private final String text;      // the number as it was written: "2"
+   private final int number;
 
-   public NumberExpr( String text ) {
+   public NumberExpr( String text) {
       this.text = text;
+      this.number = Integer.parseInt(text);
    }
 
    /** The number as Tiny text. */
@@ -27,5 +29,10 @@ public class NumberExpr extends Expr {
    /** A number holds no variable, so there is nothing to add. */
    @Override
    public void collectVars( Set<String> out ) {
+   }
+
+   @Override
+   public int value(Machine machine) {
+      return number;
    }
 }
