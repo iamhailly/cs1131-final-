@@ -61,7 +61,7 @@ public class Tiny {
 			files.add(new File(args[i]));
 		      }
 		      Machine machine = new Machine( new Scanner(System.in), new Bitmap());
-		      for ( File fi : Files ) {
+		      for ( File fi : files ) {
 			Scanner scan = new Scanner(file);
 			String all = "";
 			while(scan.hasNextLine()) {
