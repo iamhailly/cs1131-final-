@@ -73,6 +73,25 @@ public class Tiny {
 
    /** Milestone 2 of the project. It is here so that DefUseTest compiles. */
    public static String defUseTable( List<Stmt> statements ) {
-      return "";
+	   int lineNumber = 1;
+	   String out = "#   statement                 def     use\n";
+	   String include;
+	   for (Stmt stmt : statements){
+		   out += rightMargin(lineNumber++ + "", 4) + rightMargin(stmt.show(), 26) + rightMargin(stmt.def() != null ? stmt.def() : "-",8);
+		   include = "";
+		   for (String str : stmt.use()){
+			   include += str+", ";
+		   }
+		   include = !include.isBlank() ? include.substring(0, include.length()-2) : "";
+		   out += (stmt.use().isEmpty() ? "-" : include) + "\n";
+	   }
+      return out;
+   }
+
+   private static String rightMargin(String text, int spacing){
+	   if (text.length() < spacing){
+		   return text + " ".repeat(spacing - text.length());
+	   }
+	   return text;
    }
 }
