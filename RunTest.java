@@ -179,6 +179,27 @@ public class RunTest {
    }
 
    @Test
+   public void textIsDrawnInTheStrokeColor( ) { // NEW TEST
+    WritableImage image = picture("size 200 100 \n fill 0 0 255 100 \n stroke 255 0 0 100 \n text 10 50 WWWWWWWWWW", "");
+
+    boolean foundRed = false;
+    for (int x = 10; x < 140; x++) {
+      for (int y = 38; y < 58; y++) {
+        int argb = image.getPixelReader( ).getArgb( x, y );
+        int r = ( argb >> 16 ) & 255;
+        int g = ( argb >> 8 ) & 255;
+        int b = argb & 255;
+
+        if (r > 150 && g < 100 && b < 100) {
+         foundRed = true;
+        }
+      }
+    }
+
+    assertTrue( foundRed, "text should be drawn in the stroke color (red)" );
+   }
+
+   @Test
    public void opacityIsAPercentage( ) {
       WritableImage image = picture( "size 100 100\nfill 0 0 255 50\nrectangle 10 10 80 80\n"
                                    + "fill 0 0 255 0\nstroke 0 0 0 0\nrectangle 0 0 5 5\n", "" );
