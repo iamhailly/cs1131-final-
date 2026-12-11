@@ -31,7 +31,7 @@ public class Text extends Shape {
 
 	@Override
 	public void draw(GraphicsContext gc) {
-		gc.setStroke(stroke.toColor());
+		gc.setFill(stroke.toColor());
 		gc.fillText(text, x, y);
 	}
 
