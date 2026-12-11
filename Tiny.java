@@ -54,7 +54,7 @@ public class Tiny {
 		  } catch ( Exception e) {
 			  System.out.println("Unable to find and/or " + args[1] + ". please supply a different file");
 		  }
-      } else if (args.length == 3 && args[0].equals("--run")) {
+      } else if ((args.length == 3 || args.length == 2) && args[0].equals("--run")) {
 	      try {
 		File file = new File(args[1]);
 		Machine machine = new Machine( new Scanner(System.in), new Bitmap());
