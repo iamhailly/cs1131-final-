@@ -1,0 +1,11 @@
+size 300 300
+read side
+let height = side * 2
+let shade = 0
+while side > 0 do
+    fill shade shade 200 100
+    rectangle 0 0 side height
+    let side = side - 10
+    let shade = shade + 30
+end
+stroke 0 0 200 150
